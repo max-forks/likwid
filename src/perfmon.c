@@ -194,6 +194,22 @@ char* default_translate_types[NUM_UNITS] = {
     [POWER] = "/sys/bus/event_source/devices/power",
 };
 
+/* Hybrid CPUs (Alder/Arrow/Meteor/Lunar Lake) have no plain 'cpu' PMU in sysfs but
+ * 'cpu_core' (P-cores) and 'cpu_atom' (E-cores). The event tables describe the
+ * P-core PMU, so use 'cpu_core' there. */
+static char* hybrid_translate_types[NUM_UNITS];
+static char** perfmon_hybrid_translate_types(void)
+{
+    memcpy(hybrid_translate_types, default_translate_types, sizeof(hybrid_translate_types));
+    if (access("/sys/bus/event_source/devices/cpu", F_OK) != 0 &&
+        access("/sys/bus/event_source/devices/cpu_core", F_OK) == 0)
+    {
+        hybrid_translate_types[FIXED] = "/sys/bus/event_source/devices/cpu_core";
+        hybrid_translate_types[PMC] = "/sys/bus/event_source/devices/cpu_core";
+    }
+    return hybrid_translate_types;
+}
+
 /* #####   FUNCTION DEFINITIONS  -  LOCAL TO THIS SOURCE FILE   ########### */
 
 static int
@@ -1218,7 +1234,7 @@ perfmon_init_maps(void)
                     perfmon_numArchEvents = perfmon_numArchEventsArrowlake;
                     perfmon_numCounters = perfmon_numCountersArrowlake;
                     perfmon_numCoreCounters = perfmon_numCoreCountersArrowlake;
-                    translate_types = default_translate_types;
+                    translate_types = perfmon_hybrid_translate_types();
                     break;
                 case ICELAKE1:
                 case ICELAKE2:
