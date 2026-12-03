@@ -1,0 +1,25 @@
+SHORT Divide unit information
+
+EVENTSET
+FIXC0 INSTR_RETIRED_ANY
+FIXC1 CPU_CLK_UNHALTED_CORE
+FIXC2 CPU_CLK_UNHALTED_REF
+PMC0  ARITH_FPDIV_ACTIVE
+PMC1  ARITH_IDIV_ACTIVE
+
+METRICS
+Runtime (RDTSC) [s] time
+Runtime unhalted [s] FIXC1*inverseClock
+Clock [MHz]  1.E-06*(FIXC1/FIXC2)/inverseClock
+CPI  FIXC1/FIXC0
+FP divide unit busy [cycles] PMC0
+Integer divide unit busy [cycles] PMC1
+FP divide unit utilization [%] 100*PMC0/FIXC1
+Integer divide unit utilization [%] 100*PMC1/FIXC1
+
+LONG
+Formulas:
+FP divide unit utilization [%] = 100*ARITH_FPDIV_ACTIVE/CPU_CLK_UNHALTED_CORE
+Integer divide unit utilization [%] = 100*ARITH_IDIV_ACTIVE/CPU_CLK_UNHALTED_CORE
+-
+This performance group measures how many cycles the floating-point and integer divide units are busy.
