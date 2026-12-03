@@ -649,7 +649,8 @@ int perfgroup_customGroup(const char *eventStr, GroupInfo *ginfo)
                 cpuid_info.model == ICELAKEX1 || cpuid_info.model == ICELAKEX2 ||
                 cpuid_info.model == ROCKETLAKE || cpuid_info.model == SAPPHIRERAPIDS ||
                 cpuid_info.model == EMERALDRAPIDS || cpuid_info.model == TIGERLAKE1 ||
-                cpuid_info.model == TIGERLAKE2 || cpuid_info.model == GRANITERAPIDS)) {
+                cpuid_info.model == TIGERLAKE2 || cpuid_info.model == GRANITERAPIDS ||
+                cpuid_info.model == ARROWLAKE1 || cpuid_info.model == ARROWLAKE2)) {
             ginfo->events[i]   = lw_strdup("TOPDOWN_SLOTS");
             ginfo->counters[i] = lw_strdup("FIXC3");
             i++;

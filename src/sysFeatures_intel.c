@@ -131,6 +131,8 @@ static const _HWArchFeatures intel_arch_features[] = {
     { P6_FAMILY, SNOWRIDGEX,     intel_arch_feature_inputs       },
     { P6_FAMILY, TIGERLAKE1,     intel_arch_feature_inputs       },
     { P6_FAMILY, TIGERLAKE2,     intel_arch_feature_inputs       },
+    { P6_FAMILY, ARROWLAKE1,     intel_arch_feature_inputs       },
+    { P6_FAMILY, ARROWLAKE2,     intel_arch_feature_inputs       },
     { P6_FAMILY, XEON_PHI_KNL,   intel_knl_arch_feature_inputs   },
     { P6_FAMILY, XEON_PHI_KML,   intel_knl_arch_feature_inputs   },
     { P6_FAMILY, CORE2_45,       intel_core2_arch_feature_inputs },

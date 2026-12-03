@@ -124,6 +124,8 @@ int power_init(int cpuId)
         case COMETLAKE2:
         case TIGERLAKE1:
         case TIGERLAKE2:
+        case ARROWLAKE1:
+        case ARROWLAKE2:
         case ICELAKE1:
         case ICELAKE2:
         case ROCKETLAKE:

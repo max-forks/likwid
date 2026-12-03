@@ -3702,7 +3702,9 @@ int main(void)
 			 (model == ICELAKE2) ||
 			 (model == ROCKETLAKE) ||
 			 (model == TIGERLAKE1) ||
-			 (model == TIGERLAKE2) )
+			 (model == TIGERLAKE2) ||
+			 (model == ARROWLAKE1) ||
+			 (model == ARROWLAKE2) )
                 {
                     allowed = allowed_icl;
                     isClientMem = 1;

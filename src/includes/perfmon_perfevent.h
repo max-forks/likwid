@@ -434,6 +434,8 @@ int perf_fixed_setup(struct perf_event_attr *attr, RegisterIndex index, PerfmonE
                 case COMETLAKE2:
                 case TIGERLAKE1:
                 case TIGERLAKE2:
+                case ARROWLAKE1:
+                case ARROWLAKE2:
                 case SNOWRIDGEX:
                 case SAPPHIRERAPIDS:
                     if (strncmp(event->name, "TOPDOWN_SLOTS", 13) == 0)
