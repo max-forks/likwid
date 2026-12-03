@@ -92,6 +92,7 @@ static const char *xeon_phi2_string      = "Intel Xeon Phi (Knights Landing) (Co
 static const char *xeon_phi3_string      = "Intel Xeon Phi (Knights Mill) (Co)Processor";
 static const char *icelake_str           = "Intel Icelake processor";
 static const char *tigerlake_str         = "Intel Tigerlake processor";
+static const char *arrowlake_str         = "Intel Arrowlake processor";
 static const char *icelakesp_str         = "Intel Icelake SP processor";
 static const char *rocketlake_str        = "Intel Rocketlake processor";
 static const char *sapphire_rapids_str   = "Intel SapphireRapids processor";
@@ -172,6 +173,7 @@ static const char *short_cascadelakeX    = "CLX";
 static const char *short_cannonlake      = "cannonlake";
 static const char *short_coffeelake      = "coffeelake";
 static const char *short_tigerlake       = "TGL";
+static const char *short_arrowlake       = "ARL";
 static const char *short_sapphire_rapids = "SPR";
 static const char *short_emerald_rapids  = "EMR";
 static const char *short_phi             = "phi";
@@ -1047,6 +1049,12 @@ int topology_setName(void)
             cpuid_info.short_name = short_tigerlake;
             break;
 
+        case ARROWLAKE1:
+        case ARROWLAKE2:
+            cpuid_info.name       = arrowlake_str;
+            cpuid_info.short_name = short_arrowlake;
+            break;
+
         case SAPPHIRERAPIDS:
             cpuid_info.supportUncore    = 1;
             cpuid_info.supportClientmem = 0;
@@ -1794,6 +1802,7 @@ void print_supportedCPUs(void)
     printf("\t%s\n", coffeelake_str);
     printf("\t%s\n", cascadelakeX_str);
     printf("\t%s\n", tigerlake_str);
+    printf("\t%s\n", arrowlake_str);
     printf("\t%s\n", icelake_str);
     printf("\t%s\n", rocketlake_str);
     printf("\t%s\n", icelakesp_str);

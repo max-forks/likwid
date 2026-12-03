@@ -118,6 +118,8 @@ struct topology_functions {
 #define ALDERLAKE1 0x97U
 #define ALDERLAKE2 0x9AU
 #define ALDERLAKE3 0xBFU
+#define ARROWLAKE1 0xC6U
+#define ARROWLAKE2 0xC5U
 #define GRANITERAPIDS 0xADU
 #define SIERRAFORREST 0xAFU
 
